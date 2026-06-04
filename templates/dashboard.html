@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Panel - AutoRent{% endblock %}
+{% block header %}Panel principal{% endblock %}
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card"><span>🚘</span><p>Total autos</p><h2>{{ total_autos }}</h2></article>
+    <article class="stat-card"><span>✅</span><p>Disponibles</p><h2>{{ disponibles }}</h2></article>
+    <article class="stat-card"><span>🔑</span><p>Alquilados</p><h2>{{ alquilados }}</h2></article>
+    <article class="stat-card"><span>🛠️</span><p>Mantenimiento</p><h2>{{ mantenimiento }}</h2></article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <h2>Últimos autos registrados</h2>
+            <p>Estos datos vienen directamente desde la tabla <strong>autos</strong> de SQL Server.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('nuevo_auto') }}">Agregar auto</a>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead><tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Año</th><th>Precio día</th><th>Estado</th></tr></thead>
+            <tbody>
+                {% for auto in ultimos %}
+                <tr>
+                    <td>{{ auto.placa }}</td><td>{{ auto.marca }}</td><td>{{ auto.modelo }}</td><td>{{ auto.anio }}</td><td>${{ '%.2f'|format(auto.precio_dia) }}</td><td><span class="badge">{{ auto.estado }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty">No hay autos registrados todavía.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

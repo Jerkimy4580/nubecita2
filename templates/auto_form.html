@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ accion }} Auto - AutoRent{% endblock %}
+{% block header %}{{ accion }} auto{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-header">
+        <div>
+            <h2>{{ accion }} auto</h2>
+            <p>Los campos se guardan en la tabla <strong>autos</strong> de SQL Server.</p>
+        </div>
+        <a class="btn btn-light" href="{{ url_for('autos') }}">Volver</a>
+    </div>
+    <form method="POST" class="grid-form">
+        <div class="field"><label>Placa *</label><input name="placa" value="{{ auto.placa if auto else '' }}" placeholder="ABC-1234" required></div>
+        <div class="field"><label>Marca *</label><input name="marca" value="{{ auto.marca if auto else '' }}" placeholder="Toyota" required></div>
+        <div class="field"><label>Modelo *</label><input name="modelo" value="{{ auto.modelo if auto else '' }}" placeholder="Corolla" required></div>
+        <div class="field"><label>Año *</label><input type="number" name="anio" min="1990" max="2035" value="{{ auto.anio if auto else '' }}" required></div>
+        <div class="field"><label>Color *</label><input name="color" value="{{ auto.color if auto else '' }}" placeholder="Negro" required></div>
+        <div class="field"><label>Tipo *</label><select name="tipo" required>
+            {% set tipo_actual = auto.tipo if auto else '' %}
+            {% for tipo in ['Sedán','SUV','Camioneta','Deportivo','Hatchback','Van','Eléctrico'] %}<option value="{{ tipo }}" {% if tipo_actual == tipo %}selected{% endif %}>{{ tipo }}</option>{% endfor %}
+        </select></div>
+        <div class="field"><label>Precio por día *</label><input type="number" name="precio_dia" min="0" step="0.01" value="{{ auto.precio_dia if auto else '' }}" required></div>
+        <div class="field"><label>Kilometraje</label><input type="number" name="kilometraje" min="0" value="{{ auto.kilometraje if auto else 0 }}"></div>
+        <div class="field"><label>Estado *</label><select name="estado" required>
+            {% set estado_actual = auto.estado if auto else 'Disponible' %}
+            {% for estado in ['Disponible','Alquilado','Mantenimiento'] %}<option value="{{ estado }}" {% if estado_actual == estado %}selected{% endif %}>{{ estado }}</option>{% endfor %}
+        </select></div>
+        <div class="field field-full"><label>Descripción</label><textarea name="descripcion" rows="4" placeholder="Detalles del vehículo">{{ auto.descripcion if auto else '' }}</textarea></div>
+        <div class="field-full form-actions"><button class="btn btn-primary" type="submit">Guardar en base de datos</button></div>
+    </form>
+</section>
+{% endblock %}

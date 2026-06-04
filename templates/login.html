@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Login - AutoRent{% endblock %}
+{% block content %}
+<section class="login-wrapper">
+    <div class="login-card">
+        <div class="login-logo">🚗</div>
+        <h1>AutoRent</h1>
+        <p>Ingresa al sistema de alquiler de autos</p>
+        <form method="POST" class="form">
+            <label>Usuario</label>
+            <input type="text" name="usuario" placeholder="admin" required autofocus>
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="admin123" required>
+            <button type="submit" class="btn btn-primary full">Iniciar sesión</button>
+        </form>
+        <div class="login-help">
+            <strong>Acceso inicial:</strong> admin / admin123
+        </div>
+    </div>
+</section>
+{% endblock %}

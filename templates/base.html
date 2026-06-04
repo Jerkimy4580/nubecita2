@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Alquiler de Autos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% if session.get('usuario_id') %}
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🚗</div>
+            <div>
+                <h2>AutoRent</h2>
+                <span>Sistema Web</span>
+            </div>
+        </div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">📊 Panel</a>
+            <a href="{{ url_for('autos') }}">🚘 Autos</a>
+            <a href="{{ url_for('nuevo_auto') }}">➕ Nuevo Auto</a>
+            <a href="{{ url_for('clientes') }}">👥 Clientes</a>
+            <a href="{{ url_for('alquileres') }}">📝 Alquileres</a>
+            <a href="{{ url_for('logout') }}" class="logout">🚪 Cerrar sesión</a>
+        </nav>
+    </aside>
+    {% endif %}
+
+    <main class="{% if session.get('usuario_id') %}content{% else %}login-content{% endif %}">
+        {% if session.get('usuario_id') %}
+        <header class="topbar">
+            <div>
+                <h1>{% block header %}Sistema de Alquiler de Autos{% endblock %}</h1>
+                <p>Usuario: {{ session.get('nombre') }} · Rol: {{ session.get('rol') }}</p>
+            </div>
+        </header>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="alerts">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

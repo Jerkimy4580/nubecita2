@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Alquileres - AutoRent{% endblock %}
+{% block header %}Alquileres{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <h2>Registrar alquiler</h2>
+    <form method="POST" class="grid-form">
+        <div class="field"><label>Auto disponible</label><select name="auto_id" required>
+            <option value="">Seleccione un auto</option>
+            {% for auto in autos %}<option value="{{ auto.id }}">{{ auto.placa }} - {{ auto.marca }} {{ auto.modelo }} (${{ '%.2f'|format(auto.precio_dia) }}/día)</option>{% endfor %}
+        </select></div>
+        <div class="field"><label>Cliente</label><select name="cliente_id" required>
+            <option value="">Seleccione un cliente</option>
+            {% for cliente in clientes %}<option value="{{ cliente.id }}">{{ cliente.cedula }} - {{ cliente.nombres }}</option>{% endfor %}
+        </select></div>
+        <div class="field"><label>Fecha inicio</label><input type="date" name="fecha_inicio" required></div>
+        <div class="field"><label>Fecha fin</label><input type="date" name="fecha_fin" required></div>
+        <div class="field field-full"><label>Observación</label><textarea name="observacion" rows="3"></textarea></div>
+        <div class="field-full form-actions"><button class="btn btn-primary" type="submit">Registrar alquiler</button></div>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Historial de alquileres</h2>
+    <div class="table-responsive">
+        <table>
+            <thead><tr><th>ID</th><th>Auto</th><th>Cliente</th><th>Inicio</th><th>Fin</th><th>Total</th><th>Estado</th></tr></thead>
+            <tbody>
+                {% for alquiler in alquileres %}
+                <tr>
+                    <td>{{ alquiler.id }}</td><td>{{ alquiler.placa }} - {{ alquiler.marca }} {{ alquiler.modelo }}</td><td>{{ alquiler.nombres }}</td><td>{{ alquiler.fecha_inicio }}</td><td>{{ alquiler.fecha_fin }}</td><td>${{ '%.2f'|format(alquiler.total) }}</td><td><span class="badge">{{ alquiler.estado }}</span></td>
+                </tr>
+                {% else %}<tr><td colspan="7" class="empty">No hay alquileres registrados.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

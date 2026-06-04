@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Autos - AutoRent{% endblock %}
+{% block header %}Gestión de autos{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <h2>Autos registrados</h2>
+            <p>Al agregar un auto, se guarda automáticamente en la base de datos SQL Server.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('nuevo_auto') }}">Nuevo auto</a>
+    </div>
+    <form method="GET" class="search-form">
+        <input type="text" name="buscar" value="{{ buscar }}" placeholder="Buscar por placa, marca, modelo, estado o tipo">
+        <button class="btn btn-secondary" type="submit">Buscar</button>
+        <a class="btn btn-light" href="{{ url_for('autos') }}">Limpiar</a>
+    </form>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Placa</th><th>Marca</th><th>Modelo</th><th>Año</th><th>Color</th><th>Tipo</th><th>Precio día</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for auto in autos %}
+                <tr>
+                    <td>{{ auto.id }}</td>
+                    <td><strong>{{ auto.placa }}</strong></td>
+                    <td>{{ auto.marca }}</td>
+                    <td>{{ auto.modelo }}</td>
+                    <td>{{ auto.anio }}</td>
+                    <td>{{ auto.color }}</td>
+                    <td>{{ auto.tipo }}</td>
+                    <td>${{ '%.2f'|format(auto.precio_dia) }}</td>
+                    <td><span class="badge">{{ auto.estado }}</span></td>
+                    <td class="actions">
+                        <a class="btn btn-small btn-secondary" href="{{ url_for('editar_auto', auto_id=auto.id) }}">Editar</a>
+                        <form method="POST" action="{{ url_for('eliminar_auto', auto_id=auto.id) }}" onsubmit="return confirm('¿Eliminar este auto?')">
+                            <button class="btn btn-small btn-danger" type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="10" class="empty">No hay autos registrados.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
